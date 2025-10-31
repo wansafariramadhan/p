@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maafkan Aku 💐</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fddde6, #ffeef8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #ff4b6e;
+      font-size: 2em;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 40px;
+      font-size: 1em;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4b6e;
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 75, 110, 0.4);
+    }
+
+    #yesBtn:hover {
+      background-color: #ff6b8a;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background-color: #eee;
+      color: #333;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0;
+      animation: bloom 3s ease forwards;
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Responsive untuk HP kecil */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6em;
+      }
+
+      p {
+        font-size: 0.9em;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 10px 20px;
+      }
+
+      .buttons {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Sorryyyy yaa aiii </h1>
+  <p>Kalau diriku buatmu kesel semalammm.... </p>
+
+  <div class="buttons">
+    <button id="yesBtn">Maafkan </button>
+    <button id="noBtn">Tidak 😤</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    // Tombol "Tidak" bergerak sedikit saat diarahkan
+    noBtn.addEventListener('mouseover', () => {
+      const offsetX = (Math.random() - 0.5) * 100; // hanya geser sedikit
+      const offsetY = (Math.random() - 0.5) * 60;
+      noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    });
+
+    // Tombol "Maafkan" ditekan
+    yesBtn.addEventListener('click', () => {
+      document.body.innerHTML = `
+        <h1>Iyeeeeee... dimaafinnnn </h1>
+        <p>Terima kasih ya wahai kakakkk aiiii yang cantikkk, janji deh gak ngulangin lagi 🌸 dan bakal lebih hati-hati lagi.</p>
+      `;
+
+      // Efek bunga muncul berulang
+      setInterval(() => {
+        for (let i = 0; i < 15; i++) {
+          const flower = document.createElement('div');
+          flower.classList.add('flower');
+          flower.textContent = '🌸';
+          flower.style.left = Math.random() * 100 + 'vw';
+          flower.style.top = Math.random() * 100 + 'vh';
+          flower.style.animationDelay = Math.random() * 2 + 's';
+          document.body.appendChild(flower);
+          setTimeout(() => flower.remove(), 4000);
+        }
+      }, 2000);
+    });
+  </script>
+
+</body>
+</html>
